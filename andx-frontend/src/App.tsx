@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from "react";
 import { createPublicClient, http, isAddress, type Address, type Hex } from "viem";
-import { chainFor, switchWalletChain } from "./lib/chains";
+import { chainFees, chainFor, switchWalletChain } from "./lib/chains";
 import { config } from "./config";
 import { createApi, type AccountView, type HistoryItem } from "./lib/api";
 import { formatWei, parseEtherStrict } from "./lib/money";
@@ -66,7 +66,7 @@ export default function App() {
     let live = true;
     (async () => {
       try {
-        const f = await pub.estimateFeesPerGas();
+        const f = { ...(await pub.estimateFeesPerGas()), ...(await chainFees(pub, config.chainId)) };
         const gas = 120_000n; // withdraw() upper-bound estimate: ~75k typical + margin (exact gas is re-estimated by the wallet)
         const max = (f.maxFeePerGas ?? 1_000_000_000n) * gas;
         if (live) setFee(formatWei(max, 8));
@@ -86,7 +86,7 @@ export default function App() {
     if (!amt || amt <= 0n) { setDepositMsg("Enter a positive amount with at most 18 decimals."); return; }
     const e = session.epoch; setDepositBusy(true); setDepositMsg("Confirm the deposit in your wallet…");
     try {
-      const hash = await session.wallet.client(session.account).writeContract({ address: config.vault, abi: vaultAbi, functionName: "deposit", value: amt, account: session.account, chain: chainFor(config.chainId) });
+      const hash = await session.wallet.client(session.account).writeContract({ address: config.vault, abi: vaultAbi, functionName: "deposit", value: amt, account: session.account, chain: chainFor(config.chainId), ...(await chainFees(pub, config.chainId)) });
       if (epochRef.current !== e) return;
       setDepositMsg(`Pending ${short(hash)}…`);
       const rc = await pub.waitForTransactionReceipt({ hash });
@@ -129,7 +129,7 @@ export default function App() {
       const sender = (submitAs || session.account) as Address;        // any account may relay the signed withdrawal
       // (no wallet switch: a switch would bump the epoch and, by design, invalidate this very flow)
       const hash = await session.wallet.client(sender).writeContract({
-        address: config.vault, abi: vaultAbi, functionName: "withdraw", account: sender, chain: chainFor(config.chainId),
+        address: config.vault, abi: vaultAbi, functionName: "withdraw", account: sender, chain: chainFor(config.chainId), ...(await chainFees(pub, config.chainId)),
         args: [{ owner: session.account, recipient: rcpt as Address, amount: amountWei, nonce, deadline }, signature],
       });
       dispatch({ t: "sent", epoch: e, hash });

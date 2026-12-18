@@ -1,0 +1,8 @@
+**/node_modules
+**/dist
+**/out
+**/cache
+.git
+evidence
+*.log
+e2e/node_modules

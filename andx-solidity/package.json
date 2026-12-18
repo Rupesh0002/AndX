@@ -1,0 +1,12 @@
+{
+  "name": "andx-solidity",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AndxVault (Foundry project). No npm dependencies; Node is only used by helper scripts.",
+  "scripts": {
+    "build": "forge build",
+    "test": "bash scripts/test-all.sh",
+    "deploy": "forge script script/Deploy.s.sol:Deploy --broadcast --rpc-url",
+    "deploy:dry": "forge script script/Deploy.s.sol:Deploy --rpc-url"
+  }
+}

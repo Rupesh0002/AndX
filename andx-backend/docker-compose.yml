@@ -1,0 +1,106 @@
+# AndX Vault BACKEND stack (db, chain, seed, api, indexer + test/perf profiles). The web app is a separate project (andx-frontend). Every published port is bound to 127.0.0.1. No privileged containers, no docker.sock.
+# Image versions are pinned (see README "Versions"). Named volumes keep data across `make down`/`make up`.
+name: andx-vault
+
+x-backend: &backend
+  build: { context: ., dockerfile: docker/Dockerfile.backend }
+  image: andx-backend:1.0.0
+  environment: &backend-env
+    DATABASE_URL: postgres://andx:${POSTGRES_PASSWORD:-andx-dev-only}@db:5432/andx
+    RPC_URL: http://chain:8545
+    CHAIN_ID: "31337"
+    CONTRACT_ADDRESS: ${CONTRACT_ADDRESS:-}
+    DEPLOYMENT_BLOCK: ${DEPLOYMENT_BLOCK:-0}
+    CURSOR_SECRET: ${CURSOR_SECRET:-dev-only-cursor-secret-change-me}
+    RATE_LIMIT_MAX: ${RATE_LIMIT_MAX:-600}
+    DB_POOL_MAX: "20"
+  volumes: ["deploy:/data"]
+
+services:
+  db:
+    image: postgres:16.6-bookworm
+    environment: { POSTGRES_USER: andx, POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:-andx-dev-only}", POSTGRES_DB: andx }
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U andx -d andx"], interval: 3s, timeout: 3s, retries: 20 }
+    ports: ["127.0.0.1:5432:5432"]
+
+  tools:   # build target for the tools image (anvil/forge/node); not started by `up`
+    build: { context: ., dockerfile: docker/Dockerfile.tools }
+    image: andx-tools:1.0.0
+    profiles: ["build"]
+
+  chain:   # demo chain: interval mining (2s) so confirmation counts advance; state persisted across restarts
+    image: andx-tools:1.0.0
+    command: ["anvil", "--host", "0.0.0.0", "--port", "8545", "--chain-id", "31337", "--block-time", "2", "--state", "/anvil/state.json", "--state-interval", "5"]
+    stop_grace_period: 20s
+    volumes: ["anvildata:/anvil"]
+    healthcheck: { test: ["CMD-SHELL", "cast block-number --rpc-url http://127.0.0.1:8545 >/dev/null"], interval: 3s, timeout: 3s, retries: 20 }
+    ports: ["127.0.0.1:${RPC_PORT:-8545}:8545"]
+
+  seed:    # one-shot: demo deposit on CONTRACT_ADDRESS (deploy the contract from andx-solidity first)
+    <<: *backend
+    command: ["npx", "tsx", "src/scripts/seed.ts"]
+    depends_on: { chain: { condition: service_healthy } }
+    profiles: ["seed"]
+    user: root
+
+  api:
+    <<: *backend
+    depends_on: { db: { condition: service_healthy } }
+    command: ["npx", "tsx", "src/api/main.ts"]
+    healthcheck: { test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"], interval: 3s, timeout: 3s, retries: 40 }
+    environment: { <<: *backend-env, API_PORT: "8080" }
+    ports: ["127.0.0.1:${API_PORT:-8081}:8080"]
+    restart: unless-stopped
+
+  indexer:  # exactly ONE writer per (chain, contract): enforced by a Postgres advisory lock (a 2nd instance exits with code 2)
+    <<: *backend
+    depends_on: { db: { condition: service_healthy }, chain: { condition: service_healthy } }
+    command: ["npx", "tsx", "src/indexer/main.ts"]
+    restart: unless-stopped
+
+  # ---------------------------------------------------------------- tests (profile: test)
+  chain-test:   # separate chain WITHOUT interval mining so snapshot/revert reorg tests are deterministic
+    image: andx-tools:1.0.0
+    profiles: ["test"]
+    command: ["anvil", "--host", "0.0.0.0", "--port", "8545", "--chain-id", "31337"]
+    healthcheck: { test: ["CMD-SHELL", "cast block-number --rpc-url http://127.0.0.1:8545 >/dev/null"], interval: 2s, timeout: 3s, retries: 20 }
+  tests:
+    image: andx-tools:1.0.0
+    profiles: ["test"]
+    depends_on: { db: { condition: service_healthy }, chain-test: { condition: service_healthy } }
+    environment:
+      TEST_ADMIN_DATABASE_URL: postgres://andx:${POSTGRES_PASSWORD:-andx-dev-only}@db:5432/postgres
+      DATABASE_URL: postgres://andx:${POSTGRES_PASSWORD:-andx-dev-only}@db:5432/andx
+      RPC_URL: http://chain-test:8545
+    volumes: ["./evidence:/app/evidence"]
+
+  # ---------------------------------------------------------------- performance (profile: perf): SEPARATE db + volume
+  db-perf:
+    image: postgres:16.6-bookworm
+    profiles: ["perf"]
+    environment: { POSTGRES_USER: andx, POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:-andx-dev-only}", POSTGRES_DB: andx_perf }
+    volumes: ["pgdata-perf:/var/lib/postgresql/data"]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U andx -d andx_perf"], interval: 3s, timeout: 3s, retries: 20 }
+  seed-perf:  # SYNTHETIC: 10,000 accounts / 100,000 events, flagged synthetic=true so the live indexer refuses it
+    <<: *backend
+    profiles: ["perf"]
+    depends_on: { db-perf: { condition: service_healthy } }
+    environment: { <<: *backend-env, PERF_DATABASE_URL: "postgres://andx:${POSTGRES_PASSWORD:-andx-dev-only}@db-perf:5432/andx_perf" }
+    command: ["npx", "tsx", "src/scripts/seedPerf.ts"]
+  api-perf:   # SAME api code + same query path, pointed at the synthetic dataset; rate limit raised for the load test
+    <<: *backend
+    profiles: ["perf"]
+    depends_on: { db-perf: { condition: service_healthy }, seed-perf: { condition: service_completed_successfully } }
+    environment: { <<: *backend-env, DATABASE_URL: "postgres://andx:${POSTGRES_PASSWORD:-andx-dev-only}@db-perf:5432/andx_perf", CONTRACT_ADDRESS: "0x000000000000000000000000000000000000f00d", API_PORT: "8080", RATE_LIMIT_MAX: "100000000", DB_POOL_MAX: "40" }
+    healthcheck: { test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"], interval: 3s, timeout: 3s, retries: 40 }
+    ports: ["127.0.0.1:8082:8080"]
+  load:       # k6 0.55.0 (pinned). Example: docker compose --profile perf run --rm load run -e PROFILE=baseline ...
+    image: grafana/k6:0.55.0
+    profiles: ["perf"]
+    depends_on: { api-perf: { condition: service_healthy } }
+    environment: { K6_NO_USAGE_REPORT: "true" }
+    volumes: ["./load:/scripts:ro", "./evidence:/evidence"]
+    entrypoint: ["k6"]
+
+volumes: { pgdata: {}, pgdata-perf: {}, anvildata: {}, deploy: {} }

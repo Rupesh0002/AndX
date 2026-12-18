@@ -1,0 +1,38 @@
+{
+  "name": "andx-vault-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "tsx --env-file-if-exists=.env src/main.ts",
+    "dev": "tsx watch --env-file-if-exists=.env src/main.ts",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "migrate": "tsx --env-file-if-exists=.env src/db/migrate.ts",
+    "api": "tsx --env-file-if-exists=.env src/api/main.ts",
+    "indexer": "tsx --env-file-if-exists=.env src/indexer/main.ts",
+    "seed": "tsx --env-file-if-exists=.env src/scripts/seed.ts",
+    "seed:perf": "tsx src/scripts/seedPerf.ts",
+    "dsa": "tsx src/dsa/adapter.ts",
+    "bench:dsa": "tsx src/dsa/bench.ts",
+    "test": "vitest run",
+    "test:unit": "vitest run test/unit",
+    "test:integration": "vitest run test/integration"
+  },
+  "dependencies": {
+    "@fastify/rate-limit": "11.3.0",
+    "fastify": "5.12.10",
+    "pg": "8.23.1",
+    "viem": "2.58.14"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "@types/pg": "8.23.1",
+    "tsx": "4.23.16",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}

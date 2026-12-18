@@ -1,0 +1,415 @@
+{
+ "model": "discrete-event, seeded; MODELLED (NOT a measurement of the real API)",
+ "params": {
+  "outageMs": 5000,
+  "capacityPerSec": 300,
+  "seed": 7
+ },
+ "runs": [
+  {
+   "strategy": "fixed",
+   "clients": 1000,
+   "triggersPerClient": 1,
+   "concurrentLoopsAtStart": 1000,
+   "totalRequests": 63000,
+   "served": 1000,
+   "rejected": 62000,
+   "requestsPerClient": 63,
+   "peakRequestsPerSec": 10000,
+   "allConnected": true,
+   "lastConnectMs": 8050,
+   "series": [
+    {
+     "sec": 0,
+     "requests": 10000,
+     "served": 0
+    },
+    {
+     "sec": 1,
+     "requests": 10000,
+     "served": 0
+    },
+    {
+     "sec": 2,
+     "requests": 10000,
+     "served": 0
+    },
+    {
+     "sec": 3,
+     "requests": 10000,
+     "served": 0
+    },
+    {
+     "sec": 4,
+     "requests": 10000,
+     "served": 0
+    },
+    {
+     "sec": 5,
+     "requests": 7300,
+     "served": 300
+    },
+    {
+     "sec": 6,
+     "requests": 4300,
+     "served": 300
+    },
+    {
+     "sec": 7,
+     "requests": 1300,
+     "served": 300
+    },
+    {
+     "sec": 8,
+     "requests": 100,
+     "served": 100
+    }
+   ]
+  },
+  {
+   "strategy": "backoff",
+   "clients": 1000,
+   "triggersPerClient": 1,
+   "concurrentLoopsAtStart": 1000,
+   "totalRequests": 5957,
+   "served": 1000,
+   "rejected": 4957,
+   "requestsPerClient": 6,
+   "peakRequestsPerSec": 2872,
+   "allConnected": true,
+   "lastConnectMs": 12855,
+   "series": [
+    {
+     "sec": 0,
+     "requests": 2872,
+     "served": 0
+    },
+    {
+     "sec": 1,
+     "requests": 826,
+     "served": 0
+    },
+    {
+     "sec": 2,
+     "requests": 594,
+     "served": 0
+    },
+    {
+     "sec": 3,
+     "requests": 322,
+     "served": 0
+    },
+    {
+     "sec": 4,
+     "requests": 343,
+     "served": 0
+    },
+    {
+     "sec": 5,
+     "requests": 286,
+     "served": 286
+    },
+    {
+     "sec": 6,
+     "requests": 165,
+     "served": 165
+    },
+    {
+     "sec": 7,
+     "requests": 110,
+     "served": 110
+    },
+    {
+     "sec": 8,
+     "requests": 125,
+     "served": 125
+    },
+    {
+     "sec": 9,
+     "requests": 126,
+     "served": 126
+    },
+    {
+     "sec": 10,
+     "requests": 99,
+     "served": 99
+    },
+    {
+     "sec": 11,
+     "requests": 63,
+     "served": 63
+    },
+    {
+     "sec": 12,
+     "requests": 26,
+     "served": 26
+    }
+   ]
+  },
+  {
+   "strategy": "backoff-unguarded",
+   "clients": 1000,
+   "triggersPerClient": 2,
+   "concurrentLoopsAtStart": 2000,
+   "totalRequests": 7992,
+   "served": 1000,
+   "rejected": 6992,
+   "requestsPerClient": 8,
+   "peakRequestsPerSec": 4435,
+   "allConnected": true,
+   "lastConnectMs": 12675,
+   "series": [
+    {
+     "sec": 0,
+     "requests": 4435,
+     "served": 0
+    },
+    {
+     "sec": 1,
+     "requests": 919,
+     "served": 0
+    },
+    {
+     "sec": 2,
+     "requests": 591,
+     "served": 0
+    },
+    {
+     "sec": 3,
+     "requests": 516,
+     "served": 0
+    },
+    {
+     "sec": 4,
+     "requests": 482,
+     "served": 0
+    },
+    {
+     "sec": 5,
+     "requests": 349,
+     "served": 300
+    },
+    {
+     "sec": 6,
+     "requests": 277,
+     "served": 277
+    },
+    {
+     "sec": 7,
+     "requests": 209,
+     "served": 209
+    },
+    {
+     "sec": 8,
+     "requests": 139,
+     "served": 139
+    },
+    {
+     "sec": 9,
+     "requests": 56,
+     "served": 56
+    },
+    {
+     "sec": 10,
+     "requests": 14,
+     "served": 14
+    },
+    {
+     "sec": 11,
+     "requests": 4,
+     "served": 4
+    },
+    {
+     "sec": 12,
+     "requests": 1,
+     "served": 1
+    }
+   ]
+  },
+  {
+   "strategy": "fixed",
+   "clients": 1000,
+   "triggersPerClient": 2,
+   "concurrentLoopsAtStart": 2000,
+   "totalRequests": 125000,
+   "served": 1000,
+   "rejected": 124000,
+   "requestsPerClient": 125,
+   "peakRequestsPerSec": 20000,
+   "allConnected": true,
+   "lastConnectMs": 8047,
+   "series": [
+    {
+     "sec": 0,
+     "requests": 20000,
+     "served": 0
+    },
+    {
+     "sec": 1,
+     "requests": 20000,
+     "served": 0
+    },
+    {
+     "sec": 2,
+     "requests": 20000,
+     "served": 0
+    },
+    {
+     "sec": 3,
+     "requests": 20000,
+     "served": 0
+    },
+    {
+     "sec": 4,
+     "requests": 20000,
+     "served": 0
+    },
+    {
+     "sec": 5,
+     "requests": 14300,
+     "served": 300
+    },
+    {
+     "sec": 6,
+     "requests": 8300,
+     "served": 300
+    },
+    {
+     "sec": 7,
+     "requests": 2300,
+     "served": 300
+    },
+    {
+     "sec": 8,
+     "requests": 100,
+     "served": 100
+    }
+   ]
+  },
+  {
+   "strategy": "fixed",
+   "clients": 100,
+   "triggersPerClient": 1,
+   "concurrentLoopsAtStart": 100,
+   "totalRequests": 5100,
+   "served": 100,
+   "rejected": 5000,
+   "requestsPerClient": 51,
+   "peakRequestsPerSec": 1000,
+   "allConnected": true,
+   "lastConnectMs": 5050,
+   "series": [
+    {
+     "sec": 0,
+     "requests": 1000,
+     "served": 0
+    },
+    {
+     "sec": 1,
+     "requests": 1000,
+     "served": 0
+    },
+    {
+     "sec": 2,
+     "requests": 1000,
+     "served": 0
+    },
+    {
+     "sec": 3,
+     "requests": 1000,
+     "served": 0
+    },
+    {
+     "sec": 4,
+     "requests": 1000,
+     "served": 0
+    },
+    {
+     "sec": 5,
+     "requests": 100,
+     "served": 100
+    }
+   ]
+  },
+  {
+   "strategy": "backoff",
+   "clients": 100,
+   "triggersPerClient": 1,
+   "concurrentLoopsAtStart": 100,
+   "totalRequests": 597,
+   "served": 100,
+   "rejected": 497,
+   "requestsPerClient": 6,
+   "peakRequestsPerSec": 287,
+   "allConnected": true,
+   "lastConnectMs": 12274,
+   "series": [
+    {
+     "sec": 0,
+     "requests": 287,
+     "served": 0
+    },
+    {
+     "sec": 1,
+     "requests": 91,
+     "served": 0
+    },
+    {
+     "sec": 2,
+     "requests": 54,
+     "served": 0
+    },
+    {
+     "sec": 3,
+     "requests": 36,
+     "served": 0
+    },
+    {
+     "sec": 4,
+     "requests": 29,
+     "served": 0
+    },
+    {
+     "sec": 5,
+     "requests": 34,
+     "served": 34
+    },
+    {
+     "sec": 6,
+     "requests": 10,
+     "served": 10
+    },
+    {
+     "sec": 7,
+     "requests": 12,
+     "served": 12
+    },
+    {
+     "sec": 8,
+     "requests": 17,
+     "served": 17
+    },
+    {
+     "sec": 9,
+     "requests": 11,
+     "served": 11
+    },
+    {
+     "sec": 10,
+     "requests": 7,
+     "served": 7
+    },
+    {
+     "sec": 11,
+     "requests": 8,
+     "served": 8
+    },
+    {
+     "sec": 12,
+     "requests": 1,
+     "served": 1
+    }
+   ]
+  }
+ ]
+}

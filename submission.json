@@ -1,0 +1,51 @@
+{
+  "candidate": "",
+  "role": "Full-Stack Blockchain Developer",
+  "commit": "",
+  "startedAtISO8601": "",
+  "submittedAtISO8601": "",
+  "platform": "Authored: Linux 6.18 x86_64, Node 22, PostgreSQL 16, Foundry 1.5.1 (Docker stack written but NOT executed). Re-run on Windows 11: Node 26, PostgreSQL 16.16, Foundry 1.11.0 (forge test and frontend tests pass; backend real-chain tests not re-run, anvil blocked by a Windows policy)",
+  "setupCommand": "see README.md: anvil (31337) or Polygon Amoy (80002); contract: andx-solidity npm run deploy -- amoy; backend (CHAIN_ID, RPC_URL, CONTRACT_ADDRESS, DEPLOYMENT_BLOCK in .env): npm ci && npm run indexer & npm run api; frontend: npm ci && npm run dev",
+  "testCommand": "andx-solidity: forge test | andx-backend: npm test (needs anvil + PostgreSQL) | andx-frontend: npm test",
+  "implemented": [
+    "AndxVault contract: EIP-712 withdraw, strict ECDSA, nonces, reentrancy guard, liability accounting (27 unit tests)",
+    "Foundry stateful invariants 128x64 with recorded action counts + deliberate mutation (killed)",
+    "Persistent projection: atomic range commit, idempotent events, snapshot cursors with CURSOR_REORG, stale/health",
+    "Reorg handling depth 1-3 incl. real anvil snapshot/revert test; deep reorg halts as stale",
+    "Single-writer indexer (advisory lock + CAS), SIGKILL recovery test with real processes",
+    "Custom IndexedPriorityQueue integrated for durable RPC retry scheduling; make dsa adapter; benchmark",
+    "Web one-screen flow (React+viem): review, EIP-712 sign, relayer submit, wrong chain/account change, reverted, stale; Playwright E2E passed",
+    "20-submitter same-signature race and competing-signature tests on a real chain",
+    "k6 baseline (100 VU) and 100/s arrival and 2000/s capacity runs on synthetic 10k/100k dataset; reconnect model",
+    "Polygon Amoy (80002) support: Foundry deploy script (andx-solidity/script/Deploy.s.sol) with throwaway-key guard, chain switch button, per-chain profiles in src/chain/chains.ts selected by CHAIN_ID (added after the original run)"
+  ],
+  "partial": [
+    "Docker Compose stack / Makefile targets: written, NOT executed (no Docker daemon available)",
+    "Injected browser-wallet path tested only with a mocked EIP-1193 provider",
+    "Load: 1,000 and 10,000 VU stages not run; all load numbers are single-machine loopback",
+    "Reconnect burst is a seeded model, not measured against the API",
+    "Polygon Amoy: configured but NOT yet deployed or run live",
+    "Windows re-run: backend real-chain tests not re-run (anvil blocked)"
+  ],
+  "omitted": [
+    "3-5 minute screen recording",
+    "Multiple-RPC quorum; automated deep-reorg recovery (documented as discussion-only)",
+    "ERC-1271 (design only in REPORT)"
+  ],
+  "evidencePaths": [
+    "andx-solidity/evidence/contracts/",
+    "andx-backend/evidence/backend/vitest.json",
+    "andx-frontend/evidence/web/vitest.json",
+    "andx-frontend/evidence/e2e/",
+    "andx-backend/evidence/dsa/bench.json",
+    "andx-backend/evidence/load/",
+    "REPORT.md",
+    "AI_USAGE.md"
+  ],
+  "loadMeasuredMaxVUs": 202,
+  "loadMeasuredRPS": 1999.8,
+  "deviceOrMachine": "4 vCPU Intel Xeon 2.1 GHz, 15 GiB, Linux container (generator, API and Postgres co-located)",
+  "aiUsageFile": "AI_USAGE.md",
+  "recordingPathOrURL": "",
+  "layout": "three folders: andx-solidity, andx-backend, andx-frontend"
+}

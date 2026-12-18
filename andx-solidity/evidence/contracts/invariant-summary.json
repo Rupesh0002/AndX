@@ -1,0 +1,12 @@
+{
+  "runsRecorded": 645,
+  "totals": {
+    "depositsOk": 13756,
+    "withdrawOk": 5109,
+    "withdrawRejected": 8628,
+    "callbackPayouts": 1439,
+    "rejectedPayouts": 1471,
+    "warps": 13787
+  },
+  "runsWithAtLeastOneSuccessfulWithdrawal": 645
+}

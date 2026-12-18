@@ -1,0 +1,221 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+     execution: local
+        script: read-workload.js
+        output: json (../evidence/load/arrival-capacity.raw.json)
+
+     scenarios: (100.00%) 1 scenario, 2000 max VUs, 1m10s max duration (incl. graceful stop):
+              * reads: 2000.00 iterations/s for 1m0s (maxVUs: 200-2000, gracefulStop: 10s)
+
+
+running (0m01.0s), 0004/0202 VUs, 1900 complete and 0 interrupted iterations
+reads   [   2% ] 0004/0202 VUs  0m01.0s/1m0s  2000.00 iters/s
+
+running (0m02.0s), 0023/0202 VUs, 3881 complete and 0 interrupted iterations
+reads   [   3% ] 0025/0202 VUs  0m02.0s/1m0s  2000.00 iters/s
+
+running (0m03.0s), 0003/0202 VUs, 5901 complete and 0 interrupted iterations
+reads   [   5% ] 0003/0202 VUs  0m03.0s/1m0s  2000.00 iters/s
+
+running (0m04.0s), 0003/0202 VUs, 7901 complete and 0 interrupted iterations
+reads   [   7% ] 0003/0202 VUs  0m04.0s/1m0s  2000.00 iters/s
+
+running (0m05.0s), 0002/0202 VUs, 9902 complete and 0 interrupted iterations
+reads   [   8% ] 0002/0202 VUs  0m05.0s/1m0s  2000.00 iters/s
+
+running (0m06.0s), 0002/0202 VUs, 11902 complete and 0 interrupted iterations
+reads   [  10% ] 0002/0202 VUs  0m06.0s/1m0s  2000.00 iters/s
+
+running (0m07.0s), 0003/0202 VUs, 13901 complete and 0 interrupted iterations
+reads   [  12% ] 0003/0202 VUs  0m07.0s/1m0s  2000.00 iters/s
+
+running (0m08.0s), 0003/0202 VUs, 15902 complete and 0 interrupted iterations
+reads   [  13% ] 0003/0202 VUs  0m08.0s/1m0s  2000.00 iters/s
+
+running (0m09.0s), 0003/0202 VUs, 17901 complete and 0 interrupted iterations
+reads   [  15% ] 0003/0202 VUs  0m09.0s/1m0s  2000.00 iters/s
+
+running (0m10.0s), 0003/0202 VUs, 19900 complete and 0 interrupted iterations
+reads   [  17% ] 0003/0202 VUs  0m10.0s/1m0s  2000.00 iters/s
+
+running (0m11.0s), 0002/0202 VUs, 21902 complete and 0 interrupted iterations
+reads   [  18% ] 0002/0202 VUs  0m11.0s/1m0s  2000.00 iters/s
+
+running (0m12.0s), 0001/0202 VUs, 23901 complete and 0 interrupted iterations
+reads   [  20% ] 0001/0202 VUs  0m12.0s/1m0s  2000.00 iters/s
+
+running (0m13.0s), 0006/0202 VUs, 25903 complete and 0 interrupted iterations
+reads   [  22% ] 0006/0202 VUs  0m13.0s/1m0s  2000.00 iters/s
+
+running (0m14.0s), 0004/0202 VUs, 27900 complete and 0 interrupted iterations
+reads   [  23% ] 0004/0202 VUs  0m14.0s/1m0s  2000.00 iters/s
+
+running (0m15.0s), 0002/0202 VUs, 29905 complete and 0 interrupted iterations
+reads   [  25% ] 0002/0202 VUs  0m15.0s/1m0s  2000.00 iters/s
+
+running (0m16.0s), 0002/0202 VUs, 31902 complete and 0 interrupted iterations
+reads   [  27% ] 0002/0202 VUs  0m16.0s/1m0s  2000.00 iters/s
+
+running (0m17.0s), 0004/0202 VUs, 33900 complete and 0 interrupted iterations
+reads   [  28% ] 0004/0202 VUs  0m17.0s/1m0s  2000.00 iters/s
+
+running (0m18.0s), 0003/0202 VUs, 35901 complete and 0 interrupted iterations
+reads   [  30% ] 0003/0202 VUs  0m18.0s/1m0s  2000.00 iters/s
+
+running (0m19.0s), 0002/0202 VUs, 37902 complete and 0 interrupted iterations
+reads   [  32% ] 0002/0202 VUs  0m19.0s/1m0s  2000.00 iters/s
+
+running (0m20.0s), 0026/0202 VUs, 39877 complete and 0 interrupted iterations
+reads   [  33% ] 0026/0202 VUs  0m20.0s/1m0s  2000.00 iters/s
+
+running (0m21.0s), 0002/0202 VUs, 41902 complete and 0 interrupted iterations
+reads   [  35% ] 0002/0202 VUs  0m21.0s/1m0s  2000.00 iters/s
+
+running (0m22.0s), 0002/0202 VUs, 43901 complete and 0 interrupted iterations
+reads   [  37% ] 0002/0202 VUs  0m22.0s/1m0s  2000.00 iters/s
+
+running (0m23.0s), 0005/0202 VUs, 45899 complete and 0 interrupted iterations
+reads   [  38% ] 0005/0202 VUs  0m23.0s/1m0s  2000.00 iters/s
+
+running (0m24.0s), 0002/0202 VUs, 47903 complete and 0 interrupted iterations
+reads   [  40% ] 0002/0202 VUs  0m24.0s/1m0s  2000.00 iters/s
+
+running (0m25.0s), 0002/0202 VUs, 49901 complete and 0 interrupted iterations
+reads   [  42% ] 0002/0202 VUs  0m25.0s/1m0s  2000.00 iters/s
+
+running (0m26.0s), 0002/0202 VUs, 51901 complete and 0 interrupted iterations
+reads   [  43% ] 0002/0202 VUs  0m26.0s/1m0s  2000.00 iters/s
+
+running (0m27.0s), 0003/0202 VUs, 53900 complete and 0 interrupted iterations
+reads   [  45% ] 0003/0202 VUs  0m27.0s/1m0s  2000.00 iters/s
+
+running (0m28.0s), 0004/0202 VUs, 55900 complete and 0 interrupted iterations
+reads   [  47% ] 0004/0202 VUs  0m28.0s/1m0s  2000.00 iters/s
+
+running (0m29.0s), 0002/0202 VUs, 57901 complete and 0 interrupted iterations
+reads   [  48% ] 0002/0202 VUs  0m29.0s/1m0s  2000.00 iters/s
+
+running (0m30.0s), 0003/0202 VUs, 59901 complete and 0 interrupted iterations
+reads   [  50% ] 0003/0202 VUs  0m30.0s/1m0s  2000.00 iters/s
+
+running (0m31.0s), 0002/0202 VUs, 61901 complete and 0 interrupted iterations
+reads   [  52% ] 0002/0202 VUs  0m31.0s/1m0s  2000.00 iters/s
+
+running (0m32.0s), 0004/0202 VUs, 63899 complete and 0 interrupted iterations
+reads   [  53% ] 0004/0202 VUs  0m32.0s/1m0s  2000.00 iters/s
+
+running (0m33.0s), 0002/0202 VUs, 65902 complete and 0 interrupted iterations
+reads   [  55% ] 0002/0202 VUs  0m33.0s/1m0s  2000.00 iters/s
+
+running (0m34.0s), 0002/0202 VUs, 67902 complete and 0 interrupted iterations
+reads   [  57% ] 0002/0202 VUs  0m34.0s/1m0s  2000.00 iters/s
+
+running (0m35.0s), 0001/0202 VUs, 69901 complete and 0 interrupted iterations
+reads   [  58% ] 0001/0202 VUs  0m35.0s/1m0s  2000.00 iters/s
+
+running (0m36.0s), 0002/0202 VUs, 71902 complete and 0 interrupted iterations
+reads   [  60% ] 0002/0202 VUs  0m36.0s/1m0s  2000.00 iters/s
+
+running (0m37.0s), 0003/0202 VUs, 73901 complete and 0 interrupted iterations
+reads   [  62% ] 0003/0202 VUs  0m37.0s/1m0s  2000.00 iters/s
+
+running (0m38.0s), 0002/0202 VUs, 75901 complete and 0 interrupted iterations
+reads   [  63% ] 0002/0202 VUs  0m38.0s/1m0s  2000.00 iters/s
+
+running (0m39.0s), 0002/0202 VUs, 77902 complete and 0 interrupted iterations
+reads   [  65% ] 0002/0202 VUs  0m39.0s/1m0s  2000.00 iters/s
+
+running (0m40.0s), 0002/0202 VUs, 79901 complete and 0 interrupted iterations
+reads   [  67% ] 0002/0202 VUs  0m40.0s/1m0s  2000.00 iters/s
+
+running (0m41.0s), 0003/0202 VUs, 81901 complete and 0 interrupted iterations
+reads   [  68% ] 0003/0202 VUs  0m41.0s/1m0s  2000.00 iters/s
+
+running (0m42.0s), 0006/0202 VUs, 83899 complete and 0 interrupted iterations
+reads   [  70% ] 0006/0202 VUs  0m42.0s/1m0s  2000.00 iters/s
+
+running (0m43.0s), 0023/0202 VUs, 85883 complete and 0 interrupted iterations
+reads   [  72% ] 0023/0202 VUs  0m43.0s/1m0s  2000.00 iters/s
+
+running (0m44.0s), 0002/0202 VUs, 87902 complete and 0 interrupted iterations
+reads   [  73% ] 0002/0202 VUs  0m44.0s/1m0s  2000.00 iters/s
+
+running (0m45.0s), 0006/0202 VUs, 89903 complete and 0 interrupted iterations
+reads   [  75% ] 0006/0202 VUs  0m45.0s/1m0s  2000.00 iters/s
+
+running (0m46.0s), 0002/0202 VUs, 91902 complete and 0 interrupted iterations
+reads   [  77% ] 0002/0202 VUs  0m46.0s/1m0s  2000.00 iters/s
+
+running (0m47.0s), 0002/0202 VUs, 93902 complete and 0 interrupted iterations
+reads   [  78% ] 0002/0202 VUs  0m47.0s/1m0s  2000.00 iters/s
+
+running (0m48.0s), 0002/0202 VUs, 95901 complete and 0 interrupted iterations
+reads   [  80% ] 0002/0202 VUs  0m48.0s/1m0s  2000.00 iters/s
+
+running (0m49.0s), 0003/0202 VUs, 97901 complete and 0 interrupted iterations
+reads   [  82% ] 0003/0202 VUs  0m49.0s/1m0s  2000.00 iters/s
+
+running (0m50.0s), 0002/0202 VUs, 99902 complete and 0 interrupted iterations
+reads   [  83% ] 0002/0202 VUs  0m50.0s/1m0s  2000.00 iters/s
+
+running (0m51.0s), 0003/0202 VUs, 101896 complete and 0 interrupted iterations
+reads   [  85% ] 0003/0202 VUs  0m51.0s/1m0s  2000.00 iters/s
+
+running (0m52.0s), 0003/0202 VUs, 103901 complete and 0 interrupted iterations
+reads   [  87% ] 0003/0202 VUs  0m52.0s/1m0s  2000.00 iters/s
+
+running (0m53.0s), 0002/0202 VUs, 105901 complete and 0 interrupted iterations
+reads   [  88% ] 0002/0202 VUs  0m53.0s/1m0s  2000.00 iters/s
+
+running (0m54.0s), 0013/0202 VUs, 107891 complete and 0 interrupted iterations
+reads   [  90% ] 0013/0202 VUs  0m54.0s/1m0s  2000.00 iters/s
+
+running (0m55.0s), 0006/0202 VUs, 109898 complete and 0 interrupted iterations
+reads   [  92% ] 0006/0202 VUs  0m55.0s/1m0s  2000.00 iters/s
+
+running (0m56.0s), 0003/0202 VUs, 111898 complete and 0 interrupted iterations
+reads   [  93% ] 0003/0202 VUs  0m56.0s/1m0s  2000.00 iters/s
+
+running (0m57.0s), 0003/0202 VUs, 113901 complete and 0 interrupted iterations
+reads   [  95% ] 0003/0202 VUs  0m57.0s/1m0s  2000.00 iters/s
+
+running (0m58.0s), 0001/0202 VUs, 115902 complete and 0 interrupted iterations
+reads   [  97% ] 0001/0202 VUs  0m58.0s/1m0s  2000.00 iters/s
+
+running (0m59.0s), 0003/0202 VUs, 117901 complete and 0 interrupted iterations
+reads   [  98% ] 0003/0202 VUs  0m59.0s/1m0s  2000.00 iters/s
+
+running (1m00.0s), 0002/0202 VUs, 119902 complete and 0 interrupted iterations
+reads   [ 100% ] 0002/0202 VUs  1m00.0s/1m0s  2000.00 iters/s
+
+     ✓ status 200 and correct identity/data
+
+     checks.........................: 100.00% 119993 out of 119993
+     data_received..................: 532 MB  8.9 MB/s
+     data_sent......................: 18 MB   297 kB/s
+     dropped_iterations.............: 8       0.133329/s
+     http_req_blocked...............: avg=5.85µs  min=1.42µs   med=4.09µs  max=5.11ms   p(90)=5.16µs   p(95)=5.8µs   
+     http_req_connecting............: avg=444ns   min=0s       med=0s      max=2.8ms    p(90)=0s       p(95)=0s      
+     http_req_duration..............: avg=2.77ms  min=386.05µs med=1.01ms  max=461.62ms p(90)=4.84ms   p(95)=8.55ms  
+       { expected_response:true }...: avg=2.77ms  min=386.05µs med=1.01ms  max=461.62ms p(90)=4.84ms   p(95)=8.55ms  
+     http_req_failed................: 0.00%   0 out of 119993
+     http_req_receiving.............: avg=71.14µs min=9.24µs   med=42.48µs max=12.6ms   p(90)=101.63µs p(95)=198.17µs
+     http_req_sending...............: avg=51.54µs min=3.74µs   med=10.69µs max=11.86ms  p(90)=48.08µs  p(95)=134.06µs
+     http_req_tls_handshaking.......: avg=0s      min=0s       med=0s      max=0s       p(90)=0s       p(95)=0s      
+     http_req_waiting...............: avg=2.65ms  min=351.58µs med=926µs   max=461.55ms p(90)=4.58ms   p(95)=8.18ms  
+     http_reqs......................: 119993  1999.822547/s
+     iteration_duration.............: avg=3.13ms  min=534.16µs med=1.32ms  max=463.62ms p(90)=5.42ms   p(95)=9.19ms  
+     iterations.....................: 119993  1999.822547/s
+   ✓ semantic_correctness...........: 100.00% 119993 out of 119993
+     vus............................: 2       min=0                max=25 
+     vus_max........................: 202     min=202              max=202
+
+
+running (1m00.0s), 0000/0202 VUs, 119993 complete and 0 interrupted iterations
+reads ✓ [ 100% ] 0000/0202 VUs  1m0s  2000.00 iters/s
+k6 exit code: 0 (nonzero = a threshold was missed; evidence is retained either way)

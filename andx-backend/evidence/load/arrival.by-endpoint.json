@@ -1,0 +1,28 @@
+{
+  "source": "evidence/load/arrival.raw.json.gz",
+  "runDurationS": 60,
+  "byEndpointAndPhase": [
+    {
+      "endpoint": "account",
+      "phase": "arrival",
+      "requests": 1200,
+      "p50_ms": 1.14,
+      "p95_ms": 1.91,
+      "p99_ms": 3.01,
+      "max_ms": 5.91
+    },
+    {
+      "endpoint": "history",
+      "phase": "arrival",
+      "requests": 4801,
+      "p50_ms": 1.36,
+      "p95_ms": 2.17,
+      "p99_ms": 3.56,
+      "max_ms": 10.4
+    }
+  ],
+  "statusCounts": {
+    "history|arrival|200": 4801,
+    "account|arrival|200": 1200
+  }
+}

@@ -1,0 +1,14 @@
+# Tools image: Node + anvil/cast (Foundry) for the local chain and for `make test`.
+# First build downloads ~100 MB from github.com (Foundry v1.5.1, sha256 pinned) and the npm registry.
+FROM node:22.14.0-bookworm-slim
+RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates postgresql-client && rm -rf /var/lib/apt/lists/*
+ARG FOUNDRY_VERSION=v1.5.1
+ARG FOUNDRY_SHA256=73640b01bd9ed29fdb4965085099371f8cf0dbbec3e2086cf54564efc4dcfe88
+RUN curl -fsSL -o /tmp/f.tgz "https://github.com/foundry-rs/foundry/releases/download/${FOUNDRY_VERSION}/foundry_${FOUNDRY_VERSION}_linux_amd64.tar.gz" \
+ && echo "${FOUNDRY_SHA256}  /tmp/f.tgz" | sha256sum -c - && tar xzf /tmp/f.tgz -C /usr/local/bin anvil cast && rm /tmp/f.tgz
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci
+COPY . .
+ENV PATH="/app/node_modules/.bin:${PATH}"
+CMD ["bash", "scripts/test-all.sh"]

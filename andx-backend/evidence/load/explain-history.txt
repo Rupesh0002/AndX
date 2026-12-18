@@ -1,0 +1,13 @@
+                                                                                                                                    QUERY PLAN                                                                                                                                     
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.42..22.66 rows=9 width=279) (actual time=0.041..0.094 rows=9 loops=1)
+   Buffers: shared hit=12
+   ->  Index Scan using events_owner_order_idx on events  (cost=0.42..22.66 rows=9 width=279) (actual time=0.040..0.092 rows=9 loops=1)
+         Index Cond: ((chain_id = 31337) AND (contract = '0x000000000000000000000000000000000000f00d'::text) AND (owner = '0x0000000000000000000000000000000000000007'::text) AND (block_number <= 10000) AND (ROW(block_number, transaction_index, log_index) < ROW(9000, 0, 0)))
+         Buffers: shared hit=12
+ Planning:
+   Buffers: shared hit=229
+ Planning Time: 0.572 ms
+ Execution Time: 0.127 ms
+(9 rows)
+

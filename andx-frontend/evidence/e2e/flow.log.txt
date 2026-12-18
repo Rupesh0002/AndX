@@ -1,0 +1,9 @@
+2026-12-17T17:26:12.280Z connected: 0x70997970C51812dc3A010C7d01b50e0d17dc79C8 chain 31337
+2026-12-17T17:26:16.647Z deposit reconciled: balance 0 ETH -> 1.5 ETH
+2026-12-17T17:26:16.673Z invalid recipient and overdraft are blocked in the form
+2026-12-17T17:26:16.721Z review: recipient=0x000000000000000000000000000000000000dEaD amount=0.4 ETH fee=estimating…
+2026-12-17T17:26:16.810Z signed; submit options: this account (0x709979…dc79C8) | relayer 0x3C44Cd…4293BC | relayer 0x90F79b…93b906
+2026-12-17T17:26:22.227Z settled: Settled locally: reconciled with 5 confirmations. This is a local dev chain; this is not a finality guarantee. New withdrawal
+2026-12-17T17:26:22.232Z final balance 1.1 ETH
+2026-12-17T17:26:22.236Z history: ["withdrawal4000000000000000000x000000000000000000000000000000000000dead0250x7d8b5e…2e2c24","deposit1500000000000000000——210x9e0fba…6be49e"]
+RESULT: PASS

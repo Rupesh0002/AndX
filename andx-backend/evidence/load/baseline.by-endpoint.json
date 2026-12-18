@@ -1,0 +1,48 @@
+{
+  "source": "evidence/load/baseline.raw.json.gz",
+  "runDurationS": 79,
+  "byEndpointAndPhase": [
+    {
+      "endpoint": "account",
+      "phase": "ramp",
+      "requests": 42,
+      "p50_ms": 1.98,
+      "p95_ms": 3.31,
+      "p99_ms": 3.5,
+      "max_ms": 3.5
+    },
+    {
+      "endpoint": "history",
+      "phase": "ramp",
+      "requests": 206,
+      "p50_ms": 2.61,
+      "p95_ms": 4.94,
+      "p99_ms": 8.03,
+      "max_ms": 8.44
+    },
+    {
+      "endpoint": "account",
+      "phase": "steady-100",
+      "requests": 206,
+      "p50_ms": 2,
+      "p95_ms": 3.07,
+      "p99_ms": 4.13,
+      "max_ms": 6.61
+    },
+    {
+      "endpoint": "history",
+      "phase": "steady-100",
+      "requests": 997,
+      "p50_ms": 2.24,
+      "p95_ms": 3.72,
+      "p99_ms": 5.79,
+      "max_ms": 11.93
+    }
+  ],
+  "statusCounts": {
+    "history|ramp|200": 206,
+    "history|steady-100|200": 997,
+    "account|steady-100|200": 206,
+    "account|ramp|200": 42
+  }
+}

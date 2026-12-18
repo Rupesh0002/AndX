@@ -1,0 +1,11 @@
+{
+  "note": "MEASURED on this machine; single process, single run per size (timings are indicative, Big-O comes from the invariants in IndexedPriorityQueue.ts, not from these numbers)",
+  "node": "v22.23.5",
+  "os": "Linux 6.18.44-fc-v2771 x64",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "cpus": 4,
+  "memTotalMiB": 16087,
+  "seed": 20261203,
+  "gcExposed": true,
+  "peakRssMiB": 134
+}

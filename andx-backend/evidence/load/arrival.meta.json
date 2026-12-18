@@ -1,0 +1,9 @@
+{
+  "profile": "arrival", "target": "http://127.0.0.1:18080", "k6": "k6 v0.55.0 (commit/90bb9415d0, go1.23.3, linux/amd64)",
+  "commit": "uncommitted working tree at run time (repo had no commit yet)",
+  "startedAt": "2026-12-17T17:11:16Z",
+  "os": "Linux 6.18.44-fc-v2771 x86_64", "cpus": 4, "memTotalMiB": 16087,
+  "cpuModel": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "dataset": "synthetic: 10,000 accounts x 10 deposits = 100,000 events (backend/src/scripts/seedPerf.ts)",
+  "env": ""
+}
